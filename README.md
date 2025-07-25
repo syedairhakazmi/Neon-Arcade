@@ -88,7 +88,7 @@ Enter your choice (1 - 4)
 ## 📦 How to Compile and Run
 
 ```bash
-g++ -o guessing_games guessing_games.cpp
+g++ -o guessing_games mini_game_suite.cpp
 ./guessing_games
 ```
 ## 🙌 Credits
