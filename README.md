@@ -1,99 +1,72 @@
-# 🎮 Guessing Games (C++ Mini Game Suite)
+# 🕹️ Neon Arcade
 
-## 🧾 Description
+A **C++ arcade game** built with SFML 3 that puts three classic guessing games in one neon styled window.
 
-This is a console-based C++ program that offers a collection of simple guessing games through a menu-driven interface. The program includes the following three mini-games:
+## 🎮 Games
 
-1. **Higher or Lower**
-2. **Paper - Scissors - Rock**
-3. **Guess the Numbers**
-4. **Quit**
+| Game | How to play |
+|:--|:--|
+| Higher or Lower | A card from 1 to 20 is shown. Guess whether the hidden card is higher or lower. |
+| Rock Paper Scissors | Pick your move and beat the computer. |
+| Guess the Numbers | Pick 3 different digits from 0 to 9 and try to match the secret numbers. |
 
-Each game uses random number generation and takes user input with appropriate validation to ensure an interactive and fun experience.
+## 📌 Features
+* Animated background, page fades and card flip
+* Confetti on wins and screen shake on losses
+* Sound effects generated in code, with no asset files
+* Score, win streak and a saved best score
+* Mouse and keyboard controls
+* Full screen mode
 
----
+## 🏆 Scoring
 
-## 📋 Menu Overview
+| Result | Points |
+|:--|:--|
+| Higher or Lower win | 10 |
+| Rock Paper Scissors win | 10 |
+| Rock Paper Scissors tie | 2 |
+| All numbers in exact order | 100 |
+| All 3 numbers in the wrong order | 40 |
+| 2 numbers match | 15 |
+| 1 number matches | 5 |
 
-When run, the program displays the following options:
+Each win also earns a bonus of 5 points for every win already in your streak. A loss resets the streak.
 
-Guessing Games
+## ⌨️ Controls
 
-Play Higher or Lower
+| Key | Action |
+|:--|:--|
+| `H` / `L` | Higher or Lower |
+| `R` / `P` / `S` | Rock, Paper or Scissors |
+| `0` to `9` | Pick digits |
+| `Backspace` | Erase a digit |
+| `Enter` | Submit guess or play again |
+| `Esc` | Return to the menu |
+| `F11` | Toggle full screen |
 
-Play paper - scissors - rock
+## 🚀 Getting Started
 
-Guess the numbers
+### Requirements
+* Windows
+* MSYS2 UCRT64 with GCC and SFML 3
 
-Quit
-Enter your choice (1 - 4)
-
----
-
-## 🕹️ Game Instructions
-
-### 1. Play Higher or Lower
-
-- Two random numbers between **1 and 20** are generated.
-- The first number is shown.
-- You guess if the next number will be **Higher (H)** or **Lower (L)**.
-- If your guess is correct, you win!
-
-### 2. Paper - Scissors - Rock
-
-- The computer picks randomly between:
-  - 1 = Paper
-  - 2 = Scissors
-  - 3 = Rock
-- You enter your move: **P, S, or R**.
-- Game logic follows:
-  - Scissors beats Paper
-  - Rock beats Scissors
-  - Paper beats Rock
-
-### 3. Guess the Numbers
-
-- Three random numbers between **0 and 9** are generated.
-- You guess three numbers.
-- Program checks for:
-  - Exact order match
-  - All numbers matching in any order
-  - Two numbers matching
-  - One number matching
-  - No matches
-
-### 4. Quit
-
-- Ends the program.
-
----
-
-## ✅ Input Validation
-
-- Invalid menu choices are rejected.
-- Only valid characters for each game are accepted:
-  - H/L for Higher or Lower
-  - P/S/R for Rock-Paper-Scissors
-  - 0–9 for number guessing
-
----
-
-## 🛠️ Technologies Used
-
-- C++ (Standard Library)
-- `iostream`, `iomanip`, `cstdlib`, `ctime` headers
-
----
-
-## 📦 How to Compile and Run
-
+Install them from the MSYS2 UCRT64 terminal:
 ```bash
-g++ -o guessing_games mini_game_suite.cpp
-./guessing_games
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-sfml
 ```
-## 🙌 Credits
-Developed by: Syeda Irha Azhar Kazmi
-Feel free to modify and enhance this project!
 
-## 📄 License
-This project is for educational and personal use.
+### Build and Run
+```bash
+g++ -std=c++17 arcade.cpp -o arcade -lsfml-graphics -lsfml-window -lsfml-system -lwinmm
+./arcade.exe
+```
+
+## 📁 Files
+
+| File | Purpose |
+|:--|:--|
+| `arcade.cpp` | The complete game |
+| `arcade_best.txt` | Created by the game to store your best score |
+
+## 👩‍💻 Author
+**Irha Azhar Kazmi**
